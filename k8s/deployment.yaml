@@ -1,0 +1,23 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jenkins-cd-web
+  labels:
+    app: jenkins-cd-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: jenkins-cd-web
+  template:
+    metadata:
+      labels:
+        app: jenkins-cd-web
+    spec:
+      containers:
+      - name: web
+        image: nginx:alpine
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        command: ["sh", "-c", "echo '<h1>Deployed via Jenkins CD Pipeline (Practical 2.7)</h1>' > /usr/share/nginx/html/index.html && nginx -g 'daemon off;'"]
